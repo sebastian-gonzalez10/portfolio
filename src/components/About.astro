@@ -1,1 +1,172 @@
-<section id="about"></section>
+---
+const stats = [
+    { value: "3+", label: "Años en entornos web" },
+    { value: "2", label: "Áreas dominadas: dev + marketing" },
+    { value: "∞", label: "Ganas de seguir aprendiendo" },
+];
+---
+
+<section class="about" id="about">
+    <div class="about__inner">
+
+        <div class="about__left">
+            <p class="section-label">Sobre mí</p>
+            <h2 class="about__title">Dev con mentalidad de negocio.</h2>
+            <div class="about__body">
+                <p>
+                    Soy desarrollador frontend de <strong>Neiva, Colombia</strong>. 
+                    Vengo del marketing digital — y eso cambió cómo desarrollo. 
+                    Cada interfaz que construyo la entiendo también como un punto 
+                    de contacto con el usuario, no solo como código.
+                </p>
+                <p>
+                    He trabajado en entornos donde el rendimiento de una página 
+                    se mide en conversiones, no solo en métricas técnicas. 
+                    Eso me enseñó a hacer preguntas antes de escribir código: 
+                    <em>¿para quién es esto? ¿qué necesita lograr?</em>
+                </p>
+                <p>
+                    Hoy quiero hacer parte de un equipo de desarrollo donde pueda 
+                    aportar desde ambos mundos — construcción técnica sólida 
+                    con visión clara del negocio.
+                </p>
+            </div>
+        </div>
+
+        <div class="about__right">
+            {stats.map((stat) => (
+                <div class="stat">
+                <span class="stat__value">{stat.value}</span>
+                <span class="stat__label">{stat.label}</span>
+                </div>
+            ))}
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .about {
+        padding: 4rem 1.25rem;
+        border-top: 0.5px solid var(--border);
+    }
+
+    .about__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    .section-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-subtle);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-label::after {
+        content: '';
+        flex: 1;
+        height: 0.5px;
+        background: var(--border);
+    }
+
+    .about__title {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        color: #f0ece4;
+    }
+
+    .about__body {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .about__body p {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: var(--text-muted);
+    }
+
+    .about__body strong {
+        color: var(--text);
+        font-weight: 500;
+    }
+
+    .about__body em {
+        color: var(--accent);
+        font-style: normal;
+    }
+
+    .about__right {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .stat {
+        padding: 1.25rem;
+        border: 0.5px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .stat__value {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--accent);
+        line-height: 1;
+    }
+
+    .stat__label {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.4;
+    }
+
+    /* Tablet y arriba */
+    @media (min-width: 768px) {
+        .about {
+        padding: 5rem 2rem;
+        }
+
+        .about__inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+        }
+
+        .about__title {
+        font-size: 2.25rem;
+        }
+    }
+
+    /* Desktop */
+    @media (min-width: 1024px) {
+        .about {
+        padding: 6rem 4rem;
+        }
+
+        .about__inner {
+        grid-template-columns: 1.5fr 1fr;
+        gap: 6rem;
+        }
+
+        .about__title {
+        font-size: 2.75rem;
+        }
+    }
+</style>
